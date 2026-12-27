@@ -2,250 +2,744 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="google-site-verification" content="9Gg8s8QrFZyRvHfPCUPY9qzuofp726wmIwlToK4IMsQ" />
+    <meta name="google-site-verification" content="9Gg8s8QrFZyRvHfPCUPY9qzuofp726wmIwlToK4IMsQ">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Cain's portfolio, music, and selected projects.">
-    <title>Cain · Portfolio &amp; Music</title>
+    <meta name="description" content="Cain's engineering work, music, and selected projects.">
+    <meta name="theme-color" content="#0b1120">
+    <title>Cain | Portfolio, Development & Music</title>
     <style>
         :root {
+            color-scheme: dark;
             --bg: #0b1120;
             --surface: #111c2e;
-            --surface-raised: #172338;
+            --raised: #172338;
             --line: #26364d;
-            --text: #93a4bb;
+            --text: #a4b2c7;
             --heading: #f5f7fb;
             --accent: #58c7f3;
             --accent-soft: rgba(88, 199, 243, 0.12);
             --success: #7dd3a7;
+            --warning: #f0c674;
+            --danger: #f29a9a;
         }
 
         * { box-sizing: border-box; }
-
         html { scroll-behavior: smooth; }
-
         body {
-            margin: 0;
             min-width: 320px;
+            margin: 0;
+            padding-bottom: 112px;
             background: var(--bg);
             color: var(--text);
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-            line-height: 1.7;
+            font: 16px/1.7 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
         }
-
         body::before {
-            content: "";
             position: fixed;
-            inset: 0;
             z-index: -1;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(88, 199, 243, .05), transparent 34%), linear-gradient(315deg, rgba(125, 211, 167, .035), transparent 30%);
+            content: "";
             pointer-events: none;
-            background: linear-gradient(135deg, rgba(88, 199, 243, 0.05), transparent 34%), linear-gradient(315deg, rgba(125, 211, 167, 0.035), transparent 30%);
         }
-
         a { color: inherit; }
-
-        .container { width: min(100% - 2rem, 760px); margin: 0 auto; }
-
-        nav {
+        button, input, textarea { font: inherit; }
+        button, a { -webkit-tap-highlight-color: transparent; }
+        .container { width: min(100% - 2rem, 940px); margin-inline: auto; }
+        .topbar {
+            position: sticky;
+            z-index: 10;
+            top: 0;
+            border-bottom: 1px solid rgba(38, 54, 77, .85);
+            background: rgba(11, 17, 32, .91);
+            backdrop-filter: blur(14px);
+        }
+        .nav-inner {
             display: flex;
+            min-height: 72px;
             align-items: center;
             justify-content: space-between;
             gap: 1rem;
-            padding: 2rem 0 5.5rem;
-            font-size: 0.8rem;
         }
-
-        .brand { color: var(--heading); font-weight: 700; letter-spacing: 0.02em; }
-        .nav-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 1rem; }
-        .nav-links a { text-decoration: none; transition: color 180ms ease; }
-        .nav-links a:hover, .nav-links a:focus-visible { color: var(--heading); }
-
-        header { max-width: 680px; margin-bottom: 5.5rem; }
-        h1 { margin: 0 0 0.55rem; color: var(--heading); font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.5rem, 8vw, 4.5rem); font-weight: 400; line-height: 1.05; letter-spacing: -0.04em; }
-        .subtitle { margin-bottom: 1.5rem; color: var(--accent); font-size: 0.92rem; }
+        .brand { color: var(--heading); font-weight: 700; text-decoration: none; }
+        .nav-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .35rem; }
+        .nav-links a, .command-trigger {
+            padding: .45rem .7rem;
+            border: 1px solid transparent;
+            border-radius: 5px;
+            color: var(--text);
+            font-size: .78rem;
+            text-decoration: none;
+            transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+        }
+        .nav-links a:hover, .nav-links a:focus-visible, .nav-links a[aria-current="page"],
+        .command-trigger:hover, .command-trigger:focus-visible {
+            border-color: var(--line);
+            background: var(--surface);
+            color: var(--heading);
+            outline: none;
+        }
+        .command-trigger { border-color: var(--line); background: transparent; cursor: pointer; }
+        main { min-height: 60vh; padding-top: 4.5rem; }
+        .view { display: none; animation: enter 220ms ease both; }
+        .view.active { display: block; }
+        @keyframes enter { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        .hero { max-width: 760px; padding: 2rem 0 4.5rem; }
+        h1 {
+            margin: 0 0 .65rem;
+            color: var(--heading);
+            font: 400 clamp(2.8rem, 9vw, 5.3rem)/1.02 Georgia, "Times New Roman", serif;
+            letter-spacing: -.045em;
+        }
+        h2 {
+            display: flex;
+            align-items: center;
+            gap: .65rem;
+            margin: 0 0 1.4rem;
+            color: var(--heading);
+            font-size: .82rem;
+            letter-spacing: .13em;
+            text-transform: uppercase;
+        }
+        h2::before { color: var(--accent); content: "//"; }
+        h3 { margin: 0; color: var(--heading); font-size: 1.05rem; }
         p { margin: 0 0 1rem; }
-
-        section { margin-bottom: 5.5rem; scroll-margin-top: 1.5rem; }
-        h2 { display: flex; align-items: center; gap: 0.65rem; margin: 0 0 1.5rem; color: var(--heading); font-size: 0.78rem; letter-spacing: 0.13em; text-transform: uppercase; }
-        h2::before { content: "//"; color: var(--accent); }
-
-        .music-player-panel { padding: 1.25rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.16); }
-        .player-row { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
-        .track-details { min-width: 0; }
-        .track-name { display: block; overflow: hidden; color: var(--heading); font-size: 0.95rem; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
-        .track-status { display: block; color: var(--accent); font-size: 0.75rem; }
-        .player-controls { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
-        .btn { min-height: 2.35rem; border: 1px solid var(--line); border-radius: 5px; padding: 0.35rem 0.7rem; background: transparent; color: var(--heading); cursor: pointer; font: inherit; font-size: 0.78rem; transition: border-color 180ms ease, background 180ms ease, color 180ms ease; }
-        .btn:hover, .btn:focus-visible { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-        .volume-box { display: flex; align-items: center; gap: 0.45rem; color: var(--text); font-size: 0.85rem; }
-        .volume-box input { width: 72px; accent-color: var(--accent); cursor: pointer; }
-
-        .badge-list { display: flex; flex-wrap: wrap; gap: 0.65rem; padding: 0; margin: 1.25rem 0 0; list-style: none; }
-        .badge-list a { display: inline-block; padding: 0.4rem 0.7rem; border: 1px solid var(--line); border-radius: 5px; color: var(--heading); font-size: 0.78rem; text-decoration: none; transition: border-color 180ms ease, color 180ms ease; }
-        .badge-list a:hover, .badge-list a:focus-visible { border-color: var(--accent); color: var(--accent); }
-
-        .project-item { padding: 0 0 1.6rem; margin-bottom: 1.6rem; border-bottom: 1px solid var(--line); }
-        .project-item:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
-        .project-header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.45rem; }
-        .project-title { color: var(--heading); font-size: 1rem; font-weight: 700; }
-        .live-tag { padding: 0.1rem 0.45rem; border-radius: 4px; background: var(--accent-soft); color: var(--accent); font-size: 0.68rem; font-weight: 700; white-space: nowrap; }
-
-        footer { display: flex; justify-content: space-between; gap: 1rem; padding: 1.75rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--text); font-size: 0.72rem; }
-        footer strong { color: var(--heading); font-weight: 400; }
-
-        @media (max-width: 620px) {
-            nav { align-items: flex-start; flex-direction: column; padding-bottom: 4rem; }
-            .nav-links { justify-content: flex-start; gap: 0.75rem; }
-            header, section { margin-bottom: 4rem; }
-            .player-row { align-items: stretch; flex-direction: column; }
-            .player-controls { justify-content: space-between; flex-wrap: wrap; }
-            .volume-box { margin-left: auto; }
+        .eyebrow, .subtitle { color: var(--accent); font-size: .85rem; }
+        .hero .subtitle { margin-bottom: 1.25rem; }
+        .hero-copy { max-width: 650px; font-size: 1.03rem; }
+        .hero-actions, .tag-row, .inline-links { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+        .hero-actions { margin-top: 1.6rem; }
+        .button, .text-link {
+            display: inline-flex;
+            min-height: 2.55rem;
+            align-items: center;
+            justify-content: center;
+            gap: .4rem;
+            padding: .5rem .85rem;
+            border: 1px solid var(--line);
+            border-radius: 5px;
+            background: transparent;
+            color: var(--heading);
+            font-size: .78rem;
+            text-decoration: none;
+            transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+        }
+        .button.primary { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+        .button:hover, .text-link:hover, .button:focus-visible, .text-link:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+        .button:disabled { cursor: not-allowed; opacity: .45; }
+        .section { margin-bottom: 4.7rem; scroll-margin-top: 6rem; }
+        .hub-grid, .project-grid, .track-grid, .stats-grid { display: grid; gap: 1rem; }
+        .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .card, .panel, .project-card, .track-card {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--surface);
+        }
+        .hub-card { display: block; min-height: 190px; padding: 1.25rem; text-decoration: none; transition: border-color 160ms ease, transform 160ms ease; }
+        .hub-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+        .hub-card h3 { margin: .55rem 0; }
+        .card-kicker { color: var(--accent); font-size: .72rem; }
+        .hub-card p { margin: 0; font-size: .88rem; }
+        .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .project-card { display: flex; min-width: 0; flex-direction: column; padding: 1.25rem; }
+        .project-head { display: flex; align-items: flex-start; justify-content: space-between; gap: .8rem; }
+        .project-head h3 { margin-bottom: .35rem; }
+        .status-pill, .tag {
+            display: inline-flex;
+            align-items: center;
+            padding: .15rem .5rem;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: var(--text);
+            font-size: .68rem;
+            white-space: nowrap;
+        }
+        .tag { border-radius: 4px; background: var(--raised); }
+        .status-pill.good { color: var(--success); }
+        .project-card .tag-row { margin: .9rem 0 1rem; }
+        .case-study { display: grid; gap: .75rem; margin: .25rem 0 1rem; }
+        .case-study div { padding-left: .75rem; border-left: 2px solid var(--line); }
+        .case-study strong { display: block; color: var(--heading); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; }
+        .case-study span { font-size: .8rem; }
+        .project-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: auto; padding-top: .5rem; }
+        .text-link { min-height: 2.25rem; padding: .35rem .65rem; font-size: .72rem; }
+        .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 1rem 0 1.25rem; }
+        .stat { min-width: 0; padding: .8rem; border: 1px solid var(--line); border-radius: 6px; background: rgba(17, 28, 46, .65); }
+        .stat strong { display: block; color: var(--heading); font-size: 1rem; }
+        .stat span { display: block; overflow: hidden; font-size: .68rem; text-overflow: ellipsis; white-space: nowrap; }
+        .activity-list { display: grid; gap: .55rem; margin: .5rem 0 0; padding: 0; list-style: none; }
+        .activity-list a { color: var(--text); font-size: .78rem; text-decoration: none; }
+        .activity-list a:hover { color: var(--accent); }
+        .notice { padding: .9rem 1rem; border: 1px solid var(--line); border-radius: 6px; background: rgba(17, 28, 46, .6); font-size: .78rem; }
+        .notice.error { border-color: rgba(242, 154, 154, .45); color: var(--danger); }
+        .diagram { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .55rem; margin: 1rem 0 1.25rem; padding: 1rem; border: 1px dashed var(--line); border-radius: 6px; background: rgba(11, 17, 32, .55); }
+        .diagram span { padding: .4rem .55rem; border: 1px solid var(--line); border-radius: 4px; color: var(--heading); font-size: .72rem; }
+        .diagram b { color: var(--accent); font-size: .8rem; }
+        .filter-bar { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.2rem; }
+        .filter-button { padding: .4rem .7rem; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--text); cursor: pointer; font-size: .72rem; }
+        .filter-button[aria-pressed="true"], .filter-button:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+        .track-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .track-card { overflow: hidden; }
+        .track-card canvas, .visualizer canvas { display: block; width: 100%; height: 100px; background: linear-gradient(120deg, rgba(88, 199, 243, .08), rgba(125, 211, 167, .04)); }
+        .track-content { padding: 1rem; }
+        .track-content h3 { margin-bottom: .25rem; }
+        .track-meta { margin: .65rem 0; font-size: .73rem; }
+        .track-meta span { margin-right: .55rem; }
+        .music-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+        .visualizer { width: min(100%, 260px); overflow: hidden; border: 1px solid var(--line); border-radius: 5px; }
+        .visualizer canvas { height: 48px; }
+        .contact-form { display: grid; max-width: 620px; gap: .9rem; }
+        .form-field { display: grid; gap: .3rem; }
+        .form-field label { color: var(--heading); font-size: .76rem; }
+        .form-field input, .form-field textarea {
+            width: 100%;
+            border: 1px solid var(--line);
+            border-radius: 5px;
+            padding: .7rem .75rem;
+            background: var(--surface);
+            color: var(--heading);
+        }
+        .form-field textarea { min-height: 130px; resize: vertical; }
+        .form-field input:focus, .form-field textarea:focus { border-color: var(--accent); outline: 2px solid var(--accent-soft); }
+        footer { display: flex; justify-content: space-between; gap: 1rem; padding: 1.5rem 0 2rem; border-top: 1px solid var(--line); font-size: .72rem; }
+        footer a { text-decoration: none; }
+        .mini-player {
+            position: fixed;
+            z-index: 20;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            border-top: 1px solid var(--line);
+            background: rgba(11, 17, 32, .96);
+            box-shadow: 0 -12px 35px rgba(0, 0, 0, .24);
+            backdrop-filter: blur(14px);
+        }
+        .mini-inner { display: grid; min-height: 82px; grid-template-columns: minmax(150px, 1fr) auto minmax(110px, .7fr); align-items: center; gap: 1rem; }
+        .now-playing { min-width: 0; }
+        .now-playing strong, .now-playing span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .now-playing strong { color: var(--heading); font-size: .8rem; }
+        .now-playing span { font-size: .68rem; }
+        .player-controls { display: flex; align-items: center; justify-content: center; gap: .4rem; }
+        .icon-button { min-width: 2.3rem; min-height: 2.3rem; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); color: var(--heading); cursor: pointer; }
+        .icon-button:hover:not(:disabled), .icon-button:focus-visible:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+        .volume-control { display: flex; align-items: center; justify-content: flex-end; gap: .5rem; font-size: .68rem; }
+        .volume-control input { width: min(100%, 100px); accent-color: var(--accent); }
+        .palette-backdrop { position: fixed; z-index: 30; inset: 0; display: none; align-items: flex-start; justify-content: center; padding: 15vh 1rem 1rem; background: rgba(0, 0, 0, .6); }
+        .palette-backdrop.open { display: flex; }
+        .palette { width: min(100%, 540px); overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); box-shadow: 0 24px 80px rgba(0, 0, 0, .5); }
+        .palette input { width: 100%; border: 0; border-bottom: 1px solid var(--line); padding: 1rem; background: transparent; color: var(--heading); outline: none; }
+        .palette-list { max-height: 50vh; overflow-y: auto; padding: .4rem; }
+        .palette-list a { display: block; padding: .65rem .75rem; border-radius: 4px; color: var(--text); font-size: .82rem; text-decoration: none; }
+        .palette-list a:hover, .palette-list a:focus-visible { background: var(--raised); color: var(--heading); outline: none; }
+        .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+        @media (max-width: 700px) {
+            .nav-inner { align-items: flex-start; flex-direction: column; justify-content: center; padding-block: .8rem; }
+            .nav-links { justify-content: flex-start; margin-inline: -.35rem; }
+            .command-trigger { display: none; }
+            main { padding-top: 2.4rem; }
+            .project-grid, .track-grid { grid-template-columns: 1fr; }
+            .music-toolbar { align-items: flex-start; flex-direction: column; }
+            .mini-inner { grid-template-columns: minmax(0, 1fr) auto; gap: .5rem 1rem; padding-block: .65rem; }
+            .volume-control { display: none; }
+        }
+        @media (max-width: 470px) {
+            .hub-grid { grid-template-columns: 1fr; }
+            .nav-links a { padding-inline: .5rem; font-size: .7rem; }
+            .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
+            .stat { padding: .55rem; }
             footer { flex-direction: column; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <nav aria-label="Primary navigation">
-            <a class="brand" href="#about">Cain</a>
+    <div class="topbar">
+        <nav class="container nav-inner" aria-label="Primary navigation">
+            <a class="brand route-link" href="/" data-route="/">Cain<span aria-hidden="true">.</span></a>
             <div class="nav-links">
-                <a href="#about">About</a>
-                <a href="#music">Music</a>
-                <a href="#projects">Projects</a>
-                <a href="#contact">Contact</a>
+                <a class="route-link" href="/" data-route="/">Overview</a>
+                <a class="route-link" href="/dev" data-route="/dev">Developer</a>
+                <a class="route-link" href="/music" data-route="/music">Music</a>
+                <a class="route-link" href="/#contact" data-route="/#contact">Contact</a>
+                <button class="command-trigger" id="open-palette" type="button" aria-label="Open command menu">Ctrl K</button>
             </div>
         </nav>
+    </div>
 
-        <header id="about">
-            <h1>Cain</h1>
-            <div class="subtitle">@ Atul Mathur · Software Developer &amp; Music Producer </div>
-            <p>I build apps and compose original audio tracks. I care intensely about how they feel as much as how they work.</p>
-        </header>
-
-        <main>
-            <section id="music">
-                <h2>01 · my music</h2>
-                <div class="music-player-panel">
-                    <audio id="core-audio-engine" preload="metadata"></audio>
-                    <div class="player-row">
-                        <div class="track-details">
-                            <span class="track-name" id="display-track-title">Loading track...</span>
-                            <span class="track-status" id="display-track-status">Ready to play</span>
-                        </div>
-                        <div class="player-controls">
-                            <button class="btn" type="button" id="previous-track" aria-label="Previous track">⏮</button>
-                            <button class="btn" type="button" id="action-play-btn">▶ Play</button>
-                            <button class="btn" type="button" id="next-track" aria-label="Next track">⏭</button>
-                            <label class="volume-box" for="volume-slider">
-                                <span aria-hidden="true">🔈</span>
-                                <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.7" aria-label="Volume">
-                                <span aria-hidden="true">🔊</span>
-                            </label>
-                        </div>
-                    </div>
+    <main class="container">
+        <section class="view" id="overview-view" aria-labelledby="overview-title">
+            <header class="hero">
+                <p class="eyebrow">Software developer / music producer</p>
+                <h1 id="overview-title">Cain</h1>
+                <p class="subtitle">@ Atul Mathur</p>
+                <p class="hero-copy">I build useful software and compose original audio. I care about how things feel as much as how they work.</p>
+                <div class="hero-actions">
+                    <a class="button primary route-link" href="/dev" data-route="/dev">Explore developer work</a>
+                    <a class="button route-link" href="/music" data-route="/music">Browse music</a>
+                    <a class="button route-link" href="/#contact" data-route="/#contact">Get in touch</a>
                 </div>
-                <p>Listen to my music catalog released on mainstream streaming services above while you explore my profile:D </p>
-                <ul class="badge-list">
-                    <li><a href="https://music.youtube.com/" target="_blank" rel="noreferrer">YouTube Music</a></li>
-                    <li><a href="https://open.spotify.com/" target="_blank" rel="noreferrer">Spotify</a></li>
+            </header>
+            <section class="section" aria-labelledby="explore-title">
+                <h2 id="explore-title">Explore</h2>
+                <div class="hub-grid">
+                    <a class="card hub-card route-link" href="/dev" data-route="/dev">
+                        <span class="card-kicker">01 / Engineering</span>
+                        <h3>Developer</h3>
+                        <p>Project case studies, architecture notes, GitHub activity, and the tools behind the work.</p>
+                    </a>
+                    <a class="card hub-card route-link" href="/music" data-route="/music">
+                        <span class="card-kicker">02 / Audio</span>
+                        <h3>Music</h3>
+                        <p>A home for releases, audio previews, production notes, and licensing details.</p>
+                    </a>
+                </div>
+            </section>
+            <section class="section" id="contact" aria-labelledby="contact-title">
+                <h2 id="contact-title">Contact</h2>
+                <p>For collaboration, hiring, or project questions, send a note.</p>
+                <form class="contact-form" id="contact-form">
+                    <div class="form-field"><label for="contact-name">Name</label><input id="contact-name" name="name" autocomplete="name" required></div>
+                    <div class="form-field"><label for="contact-email">Email</label><input id="contact-email" name="email" type="email" autocomplete="email" required></div>
+                    <div class="form-field"><label for="contact-message">Message</label><textarea id="contact-message" name="message" required></textarea></div>
+                    <div><button class="button primary" type="submit">Continue with email</button></div>
+                    <p class="notice" id="contact-status" aria-live="polite">This form opens your email app; no third-party form account is configured.</p>
+                </form>
+                <ul class="tag-row" style="list-style:none;padding:0;margin-top:1.2rem">
+                    <li><a class="text-link" href="https://github.com/Cain-77/" target="_blank" rel="noreferrer">GitHub</a></li>
+                    <li><a class="text-link" href="https://www.linkedin.com/in/atul-mathur77/" target="_blank" rel="noreferrer">LinkedIn</a></li>
                 </ul>
             </section>
+        </section>
 
-            <section id="projects">
-                <h2>02 · projects</h2>
-                <article class="project-item">
-                    <div class="project-header">
-                        <a class="project-title" href="https://github.com/Cain-77/Project-Ray" target="_blank" rel="noreferrer">Project Ray</a>
-                        <span class="live-tag">released</span>
-                    </div>
-                    <p>A Windows desktop application for creating VTuber-style explainer videos. Search a topic, generate narrated scenes with selectable voices and Live2D avatars, then export the finished video.</p>
-                </article>
-                <article class="project-item">
-                    <div class="project-header">
-                        <span class="project-title">Portfolio Edge Sandbox</span>
-                        <span class="live-tag">open-source</span>
-                    </div>
-                    <p>A template repository designed specifically for deploying high-performance static portfolios instantly onto globally distributed edge servers.</p>
-                </article>
+        <section class="view" id="developer-view" aria-labelledby="developer-title">
+            <header class="hero">
+                <p class="eyebrow">Selected engineering work</p>
+                <h1 id="developer-title">Developer</h1>
+                <p class="hero-copy">A closer look at the problems, system shape, and outcomes behind my projects.</p>
+            </header>
+            <section class="section" aria-labelledby="projects-title">
+                <h2 id="projects-title">Case studies</h2>
+                <div class="project-grid">
+                    <article class="project-card" data-repository="Project-Ray">
+                        <div class="project-head">
+                            <div><h3>Project Ray</h3><span class="card-kicker">VTuber video generator for students</span></div>
+                            <span class="status-pill good">Released</span>
+                        </div>
+                        <div class="tag-row" id="ray-languages"><span class="tag">Languages loading...</span></div>
+                        <div class="case-study">
+                            <div><strong>Problem</strong><span>Turn a topic into a narrated explainer video without manually assembling every scene.</span></div>
+                            <div><strong>Architecture</strong><span>Search for a topic, summarize the content, choose narration and a Live2D avatar, then generate and export a video.</span></div>
+                            <div><strong>Result</strong><span>Public releases are available from the project repository.</span></div>
+                        </div>
+                        <div class="diagram" aria-label="Project Ray flow: topic to scenes to narration and avatars to exported video">
+                            <span>Topic</span><b aria-hidden="true">-&gt;</b><span>Scenes</span><b aria-hidden="true">-&gt;</b><span>Voice + avatar</span><b aria-hidden="true">-&gt;</b><span>Video export</span>
+                        </div>
+                        <div class="stats-grid" aria-label="Live GitHub repository statistics">
+                            <div class="stat"><strong id="ray-stars">--</strong><span>Stars</span></div>
+                            <div class="stat"><strong id="ray-forks">--</strong><span>Forks</span></div>
+                            <div class="stat"><strong id="ray-updated">--</strong><span>Last updated</span></div>
+                        </div>
+                        <div>
+                            <span class="card-kicker">Recent commits</span>
+                            <ul class="activity-list" id="ray-commits"><li>Loading GitHub activity...</li></ul>
+                        </div>
+                        <div class="project-links">
+                            <a class="text-link" href="https://github.com/Cain-77/Project-Ray/releases" target="_blank" rel="noreferrer">Get Windows app</a>
+                            <a class="text-link" href="https://github.com/Cain-77/Project-Ray" target="_blank" rel="noreferrer">Release repository</a>
+                        </div>
+                        <p class="card-kicker" style="margin:.6rem 0 0">Desktop application; no browser demo or source repository is published there.</p>
+                    </article>
+                    <article class="project-card">
+                        <div class="project-head">
+                            <div><h3>Portfolio Edge Sandbox</h3><span class="card-kicker">Static portfolio deployment concept</span></div>
+                            <span class="status-pill">Repository not linked</span>
+                        </div>
+                        <div class="case-study">
+                            <div><strong>Problem</strong><span>Make a portfolio simple to publish and fast to reach from different regions.</span></div>
+                            <div><strong>Architecture</strong><span>Static assets served from an edge-hosted deployment, with client-side navigation for focused sections.</span></div>
+                            <div><strong>Result</strong><span>This portfolio runs at cain77.pages.dev; no separate public project repository or demo has been verified.</span></div>
+                        </div>
+                        <div class="diagram" aria-label="Portfolio site flow: source files to Pages build to edge delivery">
+                            <span>Source</span><b aria-hidden="true">-&gt;</b><span>Pages build</span><b aria-hidden="true">-&gt;</b><span>Edge delivery</span>
+                        </div>
+                        <div class="notice">Live GitHub stats and source link will appear here once the public repository URL is connected.</div>
+                        <div class="project-links">
+                            <a class="text-link" href="https://cain77.pages.dev/" target="_blank" rel="noreferrer">Live portfolio</a>
+                            <a class="text-link" href="https://github.com/Cain-77?tab=repositories" target="_blank" rel="noreferrer">Browse repositories</a>
+                        </div>
+                    </article>
+                </div>
             </section>
+            <section class="section" aria-labelledby="stack-title">
+                <h2 id="stack-title">Tools & links</h2>
+                <p>Language tags above come from the GitHub repository Languages endpoint. Other technologies are not listed until verified from the project source.</p>
+                <div class="tag-row"><a class="text-link" href="https://github.com/Cain-77/" target="_blank" rel="noreferrer">GitHub profile</a><a class="text-link" href="https://github.com/Cain-77/Project-Ray" target="_blank" rel="noreferrer">Project Ray repository</a></div>
+            </section>
+        </section>
 
-            <section id="contact">
-                <h2>03 · contact</h2>
-                <p>If you like the sound engine or want to collaborate on structural layouts, reach me through my active channels.</p>
-                <ul class="badge-list">
-                    <li><a href="https://github.com/Cain-77/" target="_blank" rel="noreferrer">GitHub</a></li>
-                    <li><a href="https://www.linkedin.com/in/atul-mathur77/" target="_blank" rel="noreferrer">LinkedIn</a></li>
-                    <li><a href="mailto:atulmathur789@gmail.com">Email</a></li>
-                </ul>
+        <section class="view" id="music-view" aria-labelledby="music-title">
+            <header class="hero">
+                <p class="eyebrow">Original audio / production</p>
+                <h1 id="music-title">Music</h1>
+                <p class="hero-copy">Discography and production notes. Use the filters to find a mood or genre.</p>
+            </header>
+            <section class="section" aria-labelledby="discography-title">
+                <h2 id="discography-title">Discography</h2>
+                <div class="music-toolbar">
+                    <div class="filter-bar" id="music-filters" aria-label="Filter tracks by genre or mood"></div>
+                    <div class="visualizer"><canvas id="audio-visualizer" aria-label="Audio frequency visualizer"></canvas><span class="sr-only" id="visualizer-status">Visualizer idle</span></div>
+                </div>
+                <div class="track-grid" id="track-grid"></div>
+                <p class="notice" id="music-empty">No track previews are included in this repository yet. Add owned audio files and verified metadata to the track list to publish the discography. The player and visualizer are ready for those files.</p>
             </section>
-        </main>
+            <section class="section" aria-labelledby="production-title">
+                <h2 id="production-title">Production & licensing</h2>
+                <p>Track-level BPM, musical key, DAW, plugins, and game/video licensing availability will be shown on each release once confirmed. No licensing terms are assumed for unpublished tracks.</p>
+                <div class="tag-row">
+                    <a class="text-link" href="https://music.youtube.com/" target="_blank" rel="noreferrer">YouTube Music</a>
+                    <a class="text-link" href="https://open.spotify.com/" target="_blank" rel="noreferrer">Spotify</a>
+                </div>
+            </section>
+        </section>
 
         <footer>
-            <span><strong>Gmail</strong> · © 2026 Cain</span>
-    
+            <span>Cain / <span id="copyright-year"></span></span>
+            <a class="route-link" href="/#contact" data-route="/#contact">Contact</a>
         </footer>
+    </main>
+
+    <aside class="mini-player" aria-label="Persistent music player">
+        <div class="container mini-inner">
+            <div class="now-playing">
+                <strong id="player-title">No preview loaded</strong>
+                <span id="player-status">Add a track preview to enable playback</span>
+            </div>
+            <div class="player-controls">
+                <button class="icon-button" id="previous-track" type="button" aria-label="Previous track" disabled>&lt;&lt;</button>
+                <button class="icon-button" id="play-track" type="button" aria-label="Play track" disabled>Play</button>
+                <button class="icon-button" id="next-track" type="button" aria-label="Next track" disabled>&gt;&gt;</button>
+                <audio id="audio-engine" preload="metadata"></audio>
+            </div>
+            <label class="volume-control" for="volume-slider"><span>Volume</span><input id="volume-slider" type="range" min="0" max="1" step=".05" value=".7"></label>
+        </div>
+    </aside>
+
+    <div class="palette-backdrop" id="palette-backdrop" role="dialog" aria-modal="true" aria-label="Quick navigation">
+        <div class="palette">
+            <label class="sr-only" for="palette-search">Search pages</label>
+            <input id="palette-search" type="search" placeholder="Jump to a page or contact..." autocomplete="off">
+            <div class="palette-list" id="palette-list">
+                <a href="/" data-route="/">Overview</a>
+                <a href="/dev" data-route="/dev">Developer projects</a>
+                <a href="/music" data-route="/music">Music discography</a>
+                <a href="/#contact" data-route="/#contact">Contact</a>
+            </div>
+        </div>
     </div>
 
     <script>
-        const audioPlaylist = [
-            { title: "Ambient Composition I", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" },
-            { title: "Synthesized Routine II", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" },
-            { title: "Mechanical Looping III", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" }
-        ];
+        const trackList = [];
+        const audio = document.getElementById("audio-engine");
+        const playButton = document.getElementById("play-track");
+        const playerTitle = document.getElementById("player-title");
+        const playerStatus = document.getElementById("player-status");
+        const trackGrid = document.getElementById("track-grid");
+        const musicEmpty = document.getElementById("music-empty");
+        let currentTrackIndex = -1;
+        let activeFilter = "All";
+        let audioContext;
+        let analyser;
+        let sourceNode;
+        let animationFrame = 0;
 
-        let indexPointer = 0;
-        const audioElement = document.getElementById("core-audio-engine");
-        const interfacePlayButton = document.getElementById("action-play-btn");
-        const textTrackTitle = document.getElementById("display-track-title");
-        const textTrackStatus = document.getElementById("display-track-status");
-        const setPlayingState = (isPlaying) => {
-            interfacePlayButton.textContent = isPlaying ? "⏸ Pause" : "▶ Play";
-            textTrackStatus.textContent = isPlaying ? "Now looping" : "Ready to play";
-        };
-
-        function mountTrack(targetIndex) {
-            indexPointer = targetIndex;
-            audioElement.src = audioPlaylist[indexPointer].url;
-            textTrackTitle.textContent = audioPlaylist[indexPointer].title;
-            audioElement.load();
+        function routeForPath(path) {
+            if (path === "/dev" || path === "/dev/") return "/dev";
+            if (path === "/music" || path === "/music/") return "/music";
+            return "/";
         }
 
-        async function playCurrentTrack() {
-            try {
-                await audioElement.play();
-                setPlayingState(true);
-            } catch (error) {
-                textTrackStatus.textContent = "Playback unavailable";
-                setPlayingState(false);
-            }
-        }
-
-        function togglePlayback() {
-            if (audioElement.paused) {
-                playCurrentTrack();
+        function renderRoute() {
+            const route = routeForPath(window.location.pathname);
+            document.querySelectorAll(".view").forEach((view) => {
+                view.classList.toggle("active", view.id === (route === "/dev" ? "developer-view" : route === "/music" ? "music-view" : "overview-view"));
+            });
+            document.querySelectorAll(".nav-links .route-link").forEach((link) => {
+                const isCurrent = link.dataset.route === route;
+                if (isCurrent) link.setAttribute("aria-current", "page");
+                else link.removeAttribute("aria-current");
+            });
+            document.title = route === "/dev" ? "Developer | Cain" : route === "/music" ? "Music | Cain" : "Cain | Portfolio, Development & Music";
+            if (window.location.hash === "#contact" && route === "/") {
+                requestAnimationFrame(() => document.getElementById("contact").scrollIntoView());
             } else {
-                audioElement.pause();
-                setPlayingState(false);
+                window.scrollTo(0, 0);
             }
         }
 
-        function changeTrack(direction) {
-            const nextIndex = (indexPointer + direction + audioPlaylist.length) % audioPlaylist.length;
-            mountTrack(nextIndex);
-            playCurrentTrack();
+        function navigate(path, replace) {
+            if (replace) history.replaceState({}, "", path);
+            else history.pushState({}, "", path);
+            renderRoute();
+            closePalette();
         }
 
-        audioElement.addEventListener("ended", () => changeTrack(1));
-        audioElement.addEventListener("pause", () => setPlayingState(false));
-        audioElement.addEventListener("play", () => setPlayingState(true));
-        document.getElementById("previous-track").addEventListener("click", () => changeTrack(-1));
-        document.getElementById("next-track").addEventListener("click", () => changeTrack(1));
-        interfacePlayButton.addEventListener("click", togglePlayback);
-        document.getElementById("volume-slider").addEventListener("input", (event) => {
-            audioElement.volume = event.target.value;
+        document.addEventListener("click", (event) => {
+            const link = event.target.closest("a[data-route]");
+            if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            navigate(link.dataset.route);
+        });
+        window.addEventListener("popstate", renderRoute);
+        renderRoute();
+        document.getElementById("copyright-year").textContent = new Date().getFullYear();
+
+        const palette = document.getElementById("palette-backdrop");
+        const paletteInput = document.getElementById("palette-search");
+        function openPalette() {
+            palette.classList.add("open");
+            paletteInput.value = "";
+            filterPalette();
+            paletteInput.focus();
+        }
+        function closePalette() { palette.classList.remove("open"); }
+        function filterPalette() {
+            const query = paletteInput.value.trim().toLowerCase();
+            document.querySelectorAll("#palette-list a").forEach((link) => {
+                link.hidden = !link.textContent.toLowerCase().includes(query);
+            });
+        }
+        document.getElementById("open-palette").addEventListener("click", openPalette);
+        paletteInput.addEventListener("input", filterPalette);
+        palette.addEventListener("click", (event) => { if (event.target === palette) closePalette(); });
+        document.addEventListener("keydown", (event) => {
+            if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+                event.preventDefault();
+                openPalette();
+            }
+            if (event.key === "Escape") closePalette();
         });
 
-        audioElement.volume = 0.7;
-        mountTrack(0);
+        function renderFilters() {
+            const filters = ["All", ...new Set(trackList.flatMap((track) => [track.genre, track.mood]).filter(Boolean))];
+            const bar = document.getElementById("music-filters");
+            bar.replaceChildren();
+            filters.forEach((filter) => {
+                const button = document.createElement("button");
+                button.className = "filter-button";
+                button.type = "button";
+                button.textContent = filter;
+                button.setAttribute("aria-pressed", String(filter === activeFilter));
+                button.addEventListener("click", () => { activeFilter = filter; renderFilters(); renderTracks(); });
+                bar.append(button);
+            });
+        }
+
+        function renderTracks() {
+            const tracks = trackList.map((track, index) => ({ ...track, index })).filter((track) => activeFilter === "All" || track.genre === activeFilter || track.mood === activeFilter);
+            trackGrid.replaceChildren();
+            musicEmpty.hidden = tracks.length > 0;
+            tracks.forEach((track) => {
+                const article = document.createElement("article");
+                article.className = "track-card";
+                const canvas = document.createElement("canvas");
+                canvas.setAttribute("aria-hidden", "true");
+                const content = document.createElement("div");
+                content.className = "track-content";
+                const title = document.createElement("h3");
+                title.textContent = track.title;
+                const summary = document.createElement("p");
+                summary.className = "track-meta";
+                summary.textContent = [track.genre, track.mood].filter(Boolean).join(" / ");
+                const metadata = document.createElement("p");
+                metadata.className = "track-meta";
+                metadata.textContent = `BPM ${track.bpm || "—"} / Key ${track.key || "—"} / DAW ${track.daw || "—"} / Plugins ${track.plugins || "—"}`;
+                const licensing = document.createElement("p");
+                licensing.className = "track-meta";
+                licensing.textContent = `Game/video licensing: ${track.licensing || "not specified"}`;
+                const stems = document.createElement("div");
+                stems.className = "project-links";
+                if (Array.isArray(track.stems) && track.stems.length) {
+                    track.stems.forEach((stem) => {
+                        const link = document.createElement("a");
+                        link.className = "text-link";
+                        link.href = stem.src;
+                        link.download = "";
+                        link.textContent = `${stem.label} stem`;
+                        stems.append(link);
+                    });
+                } else {
+                    const noStems = document.createElement("span");
+                    noStems.className = "track-meta";
+                    noStems.textContent = "No stems published";
+                    stems.append(noStems);
+                }
+                const button = document.createElement("button");
+                button.className = "text-link";
+                button.type = "button";
+                button.textContent = "Play preview";
+                button.addEventListener("click", () => selectTrack(track.index, true));
+                content.append(title, summary, metadata, licensing, stems, button);
+                article.append(canvas, content);
+                trackGrid.append(article);
+            });
+        }
+
+        function updatePlayerState(isPlaying) {
+            playButton.textContent = isPlaying ? "Pause" : "Play";
+            playButton.setAttribute("aria-label", isPlaying ? "Pause track" : "Play track");
+            if (currentTrackIndex >= 0) playerStatus.textContent = isPlaying ? "Now playing" : "Ready to play";
+        }
+
+        function selectTrack(index, autoplay) {
+            if (!trackList.length || !trackList[index]) return;
+            currentTrackIndex = index;
+            audio.src = trackList[index].src;
+            playerTitle.textContent = trackList[index].title;
+            playerStatus.textContent = "Ready to play";
+            [playButton, document.getElementById("previous-track"), document.getElementById("next-track")].forEach((button) => { button.disabled = false; });
+            audio.load();
+            if (autoplay) startPlayback();
+        }
+
+        async function startPlayback() {
+            if (currentTrackIndex < 0 && trackList.length) selectTrack(0, false);
+            if (currentTrackIndex < 0) return;
+            try {
+                if (!audioContext) {
+                    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    analyser = audioContext.createAnalyser();
+                    analyser.fftSize = 128;
+                    sourceNode = audioContext.createMediaElementSource(audio);
+                    sourceNode.connect(analyser);
+                    analyser.connect(audioContext.destination);
+                    drawVisualizer();
+                }
+                if (audioContext.state === "suspended") await audioContext.resume();
+                await audio.play();
+                updatePlayerState(true);
+            } catch (error) {
+                playerStatus.textContent = `Playback unavailable: ${error.message}`;
+                updatePlayerState(false);
+            }
+        }
+
+        function drawVisualizer() {
+            const canvas = document.getElementById("audio-visualizer");
+            const context = canvas.getContext("2d");
+            const status = document.getElementById("visualizer-status");
+            const values = new Uint8Array(analyser.frequencyBinCount);
+            const draw = () => {
+                animationFrame = requestAnimationFrame(draw);
+                const width = canvas.clientWidth;
+                const height = canvas.clientHeight;
+                const pixelRatio = window.devicePixelRatio || 1;
+                if (canvas.width !== Math.round(width * pixelRatio) || canvas.height !== Math.round(height * pixelRatio)) {
+                    canvas.width = Math.round(width * pixelRatio);
+                    canvas.height = Math.round(height * pixelRatio);
+                }
+                context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+                analyser.getByteFrequencyData(values);
+                context.clearRect(0, 0, width, height);
+                const barWidth = width / values.length;
+                values.forEach((value, index) => {
+                    const barHeight = (value / 255) * height;
+                    context.fillStyle = index % 3 === 0 ? "#7dd3a7" : "#58c7f3";
+                    context.fillRect(index * barWidth + 1, height - barHeight, Math.max(1, barWidth - 2), barHeight);
+                });
+                status.textContent = audio.paused ? "Visualizer paused" : "Visualizer active";
+            };
+            cancelAnimationFrame(animationFrame);
+            draw();
+        }
+
+        playButton.addEventListener("click", () => {
+            if (audio.paused) startPlayback();
+            else audio.pause();
+        });
+        function skipTrack(direction) {
+            if (!trackList.length) return;
+            const nextIndex = (currentTrackIndex + direction + trackList.length) % trackList.length;
+            selectTrack(nextIndex, true);
+        }
+        document.getElementById("previous-track").addEventListener("click", () => skipTrack(-1));
+        document.getElementById("next-track").addEventListener("click", () => skipTrack(1));
+        audio.addEventListener("ended", () => skipTrack(1));
+        audio.addEventListener("play", () => updatePlayerState(true));
+        audio.addEventListener("pause", () => updatePlayerState(false));
+        document.getElementById("volume-slider").addEventListener("input", (event) => { audio.volume = Number(event.target.value); });
+        audio.volume = .7;
+        renderFilters();
+        renderTracks();
+
+        async function loadProjectRayStats() {
+            const repoUrl = "https://api.github.com/repos/Cain-77/Project-Ray";
+            const elements = {
+                stars: document.getElementById("ray-stars"),
+                forks: document.getElementById("ray-forks"),
+                updated: document.getElementById("ray-updated"),
+                languages: document.getElementById("ray-languages"),
+                commits: document.getElementById("ray-commits")
+            };
+            try {
+                const [repoResponse, languagesResponse, commitsResponse] = await Promise.all([
+                    fetch(repoUrl),
+                    fetch(`${repoUrl}/languages`),
+                    fetch(`${repoUrl}/commits?per_page=3`)
+                ]);
+                if (!repoResponse.ok || !languagesResponse.ok || !commitsResponse.ok) throw new Error("GitHub API returned an unsuccessful response.");
+                const [repo, languages, commits] = await Promise.all([repoResponse.json(), languagesResponse.json(), commitsResponse.json()]);
+                elements.stars.textContent = repo.stargazers_count;
+                elements.forks.textContent = repo.forks_count;
+                elements.updated.textContent = new Date(repo.pushed_at).toLocaleDateString();
+                elements.languages.replaceChildren();
+                const languageNames = Object.keys(languages);
+                if (languageNames.length) languageNames.forEach((language) => {
+                    const tag = document.createElement("span");
+                    tag.className = "tag";
+                    tag.textContent = language;
+                    elements.languages.append(tag);
+                });
+                else {
+                    const tag = document.createElement("span");
+                    tag.className = "tag";
+                    tag.textContent = "No language data";
+                    elements.languages.append(tag);
+                }
+                elements.commits.replaceChildren();
+                commits.forEach((commit) => {
+                    const item = document.createElement("li");
+                    const link = document.createElement("a");
+                    link.href = commit.html_url;
+                    link.target = "_blank";
+                    link.rel = "noreferrer";
+                    link.textContent = `${commit.commit.message.split("\n")[0]} (${new Date(commit.commit.author.date).toLocaleDateString()})`;
+                    item.append(link);
+                    elements.commits.append(item);
+                });
+                if (!commits.length) elements.commits.innerHTML = "<li>No public commits found.</li>";
+            } catch (error) {
+                elements.stars.textContent = "N/A";
+                elements.forks.textContent = "N/A";
+                elements.updated.textContent = "N/A";
+                elements.languages.replaceChildren();
+                elements.commits.replaceChildren();
+                const message = document.createElement("li");
+                message.textContent = `GitHub stats unavailable: ${error.message}`;
+                elements.commits.append(message);
+                console.error("Unable to load Project Ray GitHub stats.", error);
+            }
+        }
+        loadProjectRayStats();
+
+        document.getElementById("contact-form").addEventListener("submit", (event) => {
+            event.preventDefault();
+            const form = new FormData(event.currentTarget);
+            const subject = `Portfolio inquiry from ${form.get("name")}`;
+            const body = `Name: ${form.get("name")}\nReply email: ${form.get("email")}\n\n${form.get("message")}`;
+            document.getElementById("contact-status").textContent = "Opening your email app with the message filled in.";
+            window.location.href = `mailto:atulmathur789@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        });
     </script>
 </body>
 </html>
